@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="assets/icon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/icon.png" />
+    <meta name="description" content="კორეული ენის კურსები კორეელ მასწავლებელთან — ონლაინ (Zoom) და ადგილზე, თბილისი." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Joyful Korean — კორეული ენის კურსები" />
+    <meta property="og:description" content="კორეული ენის კურსები კორეელ მასწავლებელთან — ონლაინ (Zoom) და ადგილზე, თბილისი." />
+    <meta property="og:image" content="assets/logo.png" />
+    <meta property="og:site_name" content="Joyful Korean" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:image" content="assets/logo.png" />
+    <title>Joyful Korean — კორეული ენის კურსები</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f7efdd;
+        --surface: #fffdf6;
+        --surface-2: #efe8d2;
+        --ink: #26331f;
+        --ink-soft: #5c6650;
+        --line: #ddd2b8;
+        --green: #3e6b34;
+        --green-deep: #24401f;
+        --green-soft: #e6ecd4;
+        --sage: #97ac4a;
+        --coral: #d6542f;
+        --coral-dark: #b93f1f;
+        --coral-soft: #fbe9e0;
+        --yellow: #e9b949;
+        --hero-bg: #2c4a26;
+        --hero-ink: #f8f3e2;
+        --hero-soft: #ccd8b4;
+        --hero-panel: #eef0da;
+        --hero-title: #2c4a26;
+        --hero-text: #55624a;
+        --hero-accent: #d6542f;
+        --chip-bg: #fffdf6;
+        --wave-1: #c9d6a4;
+        --wave-2: #97ac4a;
+        --shadow: 0 10px 30px rgba(46, 64, 31, 0.12);
+        --radius: 22px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #171d12;
+          --surface: #212a1a;
+          --surface-2: #2a3520;
+          --ink: #eef2df;
+          --ink-soft: #bcc7a6;
+          --line: #3d4a2e;
+          --green: #a9c47e;
+          --green-deep: #131f10;
+          --green-soft: #2c3a22;
+          --sage: #b3c46a;
+          --coral: #ff8a63;
+          --coral-dark: #ffa183;
+          --coral-soft: #40302a;
+          --yellow: #e9c766;
+          --hero-bg: #1d2f1a;
+          --hero-ink: #f4f1de;
+          --hero-soft: #bccba6;
+          --hero-panel: #1d2f1a;
+          --hero-title: #f4f1de;
+          --hero-text: #bccba6;
+          --hero-accent: #e9c766;
+          --chip-bg: transparent;
+          --wave-1: #2c3d23;
+          --wave-2: #24331d;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans Georgian", "Segoe UI", system-ui, sans-serif;
+        line-height: 1.65;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      a { color: var(--green); }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+      /* ── Top utility bar: brand + language toggle ─────────────────── */
+      .topbar {
+        position: sticky; top: 0; z-index: 20;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-in {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 12px; padding-top: 8px; padding-bottom: 8px;
+      }
+      .brand { display: inline-flex; align-items: center; gap: 10px; font-family: "Fredoka", "Noto Sans Georgian", sans-serif; font-weight: 600; font-size: 1.25rem; letter-spacing: 0.01em; color: var(--ink); white-space: nowrap; }
+      .brand img { width: 42px; height: 42px; border-radius: 50%; display: block; }
+      .brand .dot { color: var(--coral); }
+      .lang-toggle {
+        display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px;
+        overflow: hidden; background: var(--surface);
+      }
+      .lang-toggle button {
+        border: 0; background: transparent; color: var(--ink-soft);
+        font: inherit; font-size: 0.9rem; font-weight: 600;
+        padding: 6px 16px; cursor: pointer; min-height: 36px;
+        display: inline-flex; align-items: center; justify-content: center;
+        text-align: center; line-height: 1.2;
+      }
+      .lang-toggle button[aria-pressed="true"] { background: var(--green); color: #fff; }
+      @media (prefers-color-scheme: dark) {
+        .lang-toggle button[aria-pressed="true"] { color: #16220f; }
+      }
+
+      /* ── Hero ─────────────────────────────────────────────────────── */
+      .hero { background: var(--hero-panel); color: var(--hero-title); }
+      .hero-in {
+        display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 44px;
+        align-items: center; padding: 54px 20px 34px;
+      }
+      .hero h1 {
+        font-family: "Noto Serif Georgian", serif; font-weight: 800;
+        font-size: clamp(1.9rem, 4.6vw, 3.1rem); line-height: 1.25; margin: 0 0 18px;
+        color: var(--hero-title);
+      }
+      .hero h1 .accent { color: var(--hero-accent); }
+      .hero p { color: var(--hero-text); font-size: 1.08rem; margin: 0 0 26px; max-width: 34em; }
+      .hero-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
+      .hero-facts span {
+        background: var(--chip-bg);
+        border: 1.5px solid color-mix(in srgb, var(--sage) 55%, transparent);
+        border-radius: 999px; padding: 5px 14px; font-size: 0.9rem; font-weight: 600; color: var(--hero-title);
+      }
+      .hero-wave { display: block; width: 100%; height: 74px; background: var(--bg); }
+      .hero-visual { position: relative; max-width: 380px; margin: 0 auto; width: 100%; text-align: center; }
+      .hero-visual::before {
+        content: ""; position: absolute; top: -26px; right: -30px;
+        width: 230px; height: 230px; border-radius: 50%;
+        background: color-mix(in srgb, var(--sage) 34%, transparent);
+      }
+      .hero-visual img {
+        position: relative; width: min(320px, 82%); height: auto; display: block; margin: 0 auto;
+        border-radius: 50%; box-shadow: 0 18px 44px rgba(46, 64, 31, 0.25);
+      }
+      .hero-visual .hero-caption {
+        position: relative; margin: 18px 0 0;
+        font-family: "Noto Serif Georgian", serif; font-weight: 700; font-size: 1.05rem;
+        color: var(--hero-title);
+      }
+      .hero-visual .hero-caption span { color: var(--hero-accent); }
+      .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        font: inherit; font-weight: 700; text-decoration: none;
+        border-radius: 999px; padding: 12px 26px; min-height: 48px; cursor: pointer;
+        transition: transform 0.15s ease, background 0.15s ease;
+      }
+      .btn-primary { background: var(--coral); color: #fff; border: 0; }
+      .btn-primary:hover { background: var(--coral-dark); }
+      .btn-ghost { background: transparent; color: var(--hero-title); border: 1.5px solid var(--sage); }
+      .btn-ghost:hover { border-color: var(--green); }
+      .btn:active { transform: scale(0.98); }
+
+      /* ── Sections ─────────────────────────────────────────────────── */
+      section { padding: 64px 0 8px; }
+      h2 {
+        font-family: "Noto Serif Georgian", serif; font-weight: 700;
+        font-size: clamp(1.5rem, 3.4vw, 2.1rem); line-height: 1.3; margin: 0 0 10px;
+      }
+      .section-sub { font-weight: 600; color: var(--coral); margin: 0 0 6px; font-size: 0.98rem; }
+      .section-lead { color: var(--ink-soft); margin: 0 0 30px; max-width: 44em; }
+
+      /* Why us — numbered reasons */
+      .reasons { display: grid; gap: 16px; }
+      .reason {
+        display: flex; gap: 20px; align-items: flex-start;
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow);
+      }
+      .reason .num {
+        flex: 0 0 auto; width: 52px; height: 52px; border-radius: 14px;
+        display: grid; place-items: center;
+        font-family: "Noto Serif Georgian", serif; font-weight: 800; font-size: 1.15rem;
+        background: var(--coral-soft); color: var(--coral);
+      }
+      .reason:nth-child(even) .num { background: var(--green-soft); color: var(--green); }
+      .reason h3 { margin: 0 0 2px; font-size: 1.12rem; }
+      .reason .en-line { margin: 0 0 8px; font-weight: 700; font-size: 0.92rem; color: var(--coral); }
+      .reason:nth-child(even) .en-line { color: var(--green); }
+      .reason p.desc { margin: 0; color: var(--ink-soft); font-size: 0.97rem; }
+
+      /* Teacher */
+      .teacher {
+        display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: start;
+        background: var(--surface-2); border-radius: calc(var(--radius) + 6px); padding: 34px;
+      }
+      .teacher-photo {
+        width: 150px; height: 150px; object-fit: cover; object-position: top;
+        border-radius: 50%; border: 4px solid var(--surface); box-shadow: var(--shadow); display: block;
+      }
+      .teacher h3 { margin: 0 0 2px; font-size: 1.35rem; font-family: "Noto Serif Georgian", serif; }
+      .creds { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+      .creds li { padding-left: 26px; position: relative; }
+      .creds li::before {
+        content: ""; position: absolute; left: 2px; top: 0.52em;
+        width: 9px; height: 9px; border-radius: 3px; background: var(--sage);
+      }
+
+      /* Courses */
+      .courses { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      .course {
+        background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--green);
+        border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow);
+      }
+      .course.topik { border-top-color: var(--coral); }
+      .course h3 { margin: 0 0 4px; font-size: 1.3rem; font-family: "Noto Serif Georgian", serif; }
+      .course .hangul { color: var(--ink-soft); font-size: 0.95rem; margin: 0 0 16px; }
+      .course dl { margin: 0; display: grid; gap: 12px; }
+      .course dt { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green); margin-bottom: 2px; }
+      .course.topik dt { color: var(--coral); }
+      .course dd { margin: 0; }
+      .course .desc { margin: 16px 0 0; padding-top: 14px; border-top: 1px dashed var(--line); color: var(--ink-soft); }
+
+      /* Community */
+      .community {
+        display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 30px; align-items: center;
+        background: var(--green-deep); color: var(--hero-ink);
+        border-radius: calc(var(--radius) + 6px); padding: 34px;
+      }
+      .community img {
+        width: 100%; height: auto; display: block; border-radius: var(--radius);
+      }
+      .community h3 { font-family: "Noto Serif Georgian", serif; font-size: 1.45rem; margin: 0 0 4px; line-height: 1.35; }
+      .community .comm-sub { color: var(--yellow); font-weight: 700; margin: 0 0 14px; }
+      .community p { color: var(--hero-soft); margin: 0; }
+
+      /* Pricing */
+      .level-note { color: var(--ink-soft); margin: 10px 0 0; max-width: 46em; }
+      .price-note {
+        display: inline-block; background: var(--surface-2); border-radius: 999px;
+        padding: 6px 16px; font-weight: 600; margin-bottom: 20px;
+      }
+      .price-table {
+        width: 100%; border-collapse: separate; border-spacing: 0;
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+      }
+      .price-table th, .price-table td { padding: 16px 20px; text-align: left; }
+      .price-table thead th { background: var(--green); color: #fff; font-size: 0.95rem; }
+      @media (prefers-color-scheme: dark) { .price-table thead th { color: #16220f; } }
+      .price-table tbody tr + tr td, .price-table tbody tr + tr th { border-top: 1px solid var(--line); }
+      .price-table tbody th { font-weight: 600; }
+      .price-table td { font-size: 1.15rem; font-weight: 700; }
+      .price-table td > span { white-space: nowrap; }
+      .price-table td small { display: block; font-size: 0.78rem; font-weight: 500; color: var(--ink-soft); }
+      .prepay {
+        display: flex; gap: 12px; align-items: flex-start; margin-top: 18px;
+        color: var(--ink-soft); max-width: 46em;
+      }
+      .prepay svg { flex: 0 0 auto; width: 22px; height: 22px; margin-top: 3px; }
+
+      /* Steps */
+      .steps { display: grid; gap: 16px; }
+      .step {
+        display: flex; gap: 20px; align-items: flex-start;
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow);
+      }
+      .step .badge {
+        flex: 0 0 auto; border-radius: 999px; padding: 6px 14px;
+        font-weight: 800; font-size: 0.82rem; letter-spacing: 0.05em;
+        background: var(--coral-soft); color: var(--coral); white-space: nowrap;
+      }
+      .step:nth-child(2) .badge { background: var(--green-soft); color: var(--green); }
+      .step:nth-child(3) .badge { background: var(--coral-soft); color: var(--coral); }
+      .step h3 { margin: 0 0 6px; font-size: 1.1rem; }
+      .step p { margin: 0; color: var(--ink-soft); font-size: 0.97rem; }
+      .step p a { font-weight: 700; }
+
+      /* Final CTA + contact */
+      .cta-band {
+        position: relative; overflow: hidden;
+        margin: 64px 0 0; background: var(--hero-bg); color: var(--hero-ink);
+        border-radius: calc(var(--radius) + 6px); padding: 44px 34px; text-align: center;
+      }
+      .cta-band .sprig { position: absolute; width: 74px; height: 74px; opacity: 0.55; pointer-events: none; }
+      .cta-band .sprig.tr { top: 14px; right: 16px; }
+      .cta-band .sprig.bl { bottom: 12px; left: 16px; transform: scaleX(-1) rotate(180deg); }
+      .cta-band .logo-big { width: 104px; height: 104px; border-radius: 50%; margin-bottom: 16px; }
+      .cta-band h2 { color: var(--hero-ink); margin-bottom: 8px; }
+      .cta-band p { color: var(--hero-soft); margin: 0 auto 26px; max-width: 38em; }
+      .contact-line { margin-top: 22px; color: var(--hero-soft); font-size: 0.98rem; }
+      .contact-line a { color: var(--yellow); font-weight: 600; }
+
+      footer { padding: 34px 0 40px; color: var(--ink-soft); font-size: 0.9rem; }
+      .footer-in { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; align-items: center; }
+      .footer-brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; color: var(--ink); }
+      .footer-brand img { width: 30px; height: 30px; border-radius: 50%; display: block; }
+      footer a { text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; min-height: 36px; }
+
+      /* Sticky mobile apply bar */
+      .sticky-cta { display: none; }
+      @media (max-width: 700px) {
+        .topbar-in { gap: 8px; }
+        .brand { font-size: 1.05rem; gap: 7px; }
+        .brand img { width: 32px; height: 32px; }
+        .lang-toggle { flex-shrink: 0; }
+        .lang-toggle button { padding: 6px 11px; font-size: 0.85rem; }
+        .hero-in { grid-template-columns: 1fr; padding: 38px 20px 30px; gap: 34px; }
+        .hero-wave { height: 52px; }
+        .hero-visual { max-width: 300px; }
+        .courses, .community { grid-template-columns: 1fr; }
+        .community { padding: 24px; }
+        .teacher { grid-template-columns: 1fr; padding: 26px; }
+        .teacher-photo { width: 120px; height: 120px; }
+        .reason, .step { padding: 20px; gap: 14px; }
+        .price-table th, .price-table td { padding: 12px 10px; }
+        .price-table thead th { font-size: 0.85rem; }
+        .price-table tbody th { font-size: 0.92rem; }
+        .price-table td { font-size: 1rem; }
+        .price-table td small { font-size: 0.7rem; }
+        section { padding-top: 48px; }
+        .sticky-cta {
+          display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+          padding: 10px 16px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+          background: color-mix(in srgb, var(--bg) 92%, transparent);
+          backdrop-filter: blur(8px); border-top: 1px solid var(--line);
+        }
+        .sticky-cta .btn { width: 100%; }
+        body { padding-bottom: calc(76px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .btn { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="wrap topbar-in">
+        <span class="brand"><img src="assets/logo.png" alt="" width="698" height="698" />Joyful Korean<span class="dot">.</span></span>
+        <div class="lang-toggle" role="group" aria-label="Language / ენა">
+          <button type="button" id="btn-ka" aria-pressed="true">ქართული</button>
+          <button type="button" id="btn-en" aria-pressed="false">English</button>
+        </div>
+      </div>
+    </div>
+
+    <header class="hero">
+      <div class="wrap hero-in">
+        <div>
+          <h1 data-i18n="hero_title">ისიამოვნეთ კორეული ენის შესწავლით <span class="accent">კორეელ მასწავლებელთან</span> ერთად!</h1>
+          <p data-i18n="hero_sub">გიწვევთ სახალისო გაკვეთილებზე, სადაც კორეული ენა ცოცხლდება სიმღერებსა და ვიდეოებში.</p>
+          <div class="hero-facts">
+            <span data-i18n="fact_online">ონლაინ გაკვეთილები Zoom-ით</span>
+            <span data-i18n="fact_format">ჯგუფური და ინდივიდუალური ფორმატი</span>
+            <span data-i18n="fact_age">10 წლიდან · დამწყებიდან TOPIK-მდე</span>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://joyfulkorean.notion.site/4208e14fed0280ba9006e5b290cd8532" target="_blank" rel="noopener" data-i18n="apply">განაცხადის შევსება</a>
+            <a class="btn btn-ghost" href="#courses" data-i18n="see_courses">კურსების ნახვა</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/logo.png" data-i18n-alt="logo_alt" alt="Joyful Korean-ის ლოგო — ჰანბოკში გამოწყობილი კურდღელი" width="698" height="698" />
+          <p class="hero-caption">Joyful Korean <span>·</span> 즐거운 한국어</p>
+        </div>
+      </div>
+      <svg class="hero-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path fill="var(--wave-1)" d="M0,48 C240,88 420,10 720,34 C1020,58 1200,84 1440,40 L1440,90 L0,90 Z"/>
+        <path fill="var(--wave-2)" d="M0,66 C260,96 520,44 820,60 C1100,74 1280,88 1440,62 L1440,90 L0,90 Z"/>
+      </svg>
+    </header>
+
+    <main class="wrap">
+      <section aria-labelledby="why-h">
+        <h2 id="why-h" data-i18n="why_title">რატომ ჩვენი კურსი?</h2>
+        <p class="section-sub">4 Reasons Students Love Learning Here</p>
+        <p class="section-lead" data-i18n="why_lead">პატარა ჯგუფები, ცოცხალი მასალა და პირადი მხარდაჭერა — აი, რა განასხვავებს ჩვენს კურსს.</p>
+        <div class="reasons">
+          <article class="reason">
+            <span class="num" aria-hidden="true">01</span>
+            <div>
+              <h3 data-i18n="r1_t">პროფესიონალი პედაგოგი</h3>
+              <p class="en-line">Korea Univ. MA · 10+ yrs Experience</p>
+              <p class="desc" data-i18n="r1_p">კორეის უნივერსიტეტის მაგისტრი. კორეელ მოსწავლეებსაც ამზადებს უნივერსიტეტში ჩასაბარებლად.</p>
+            </div>
+          </article>
+          <article class="reason">
+            <span class="num" aria-hidden="true">02</span>
+            <div>
+              <h3 data-i18n="r2_t">ინდივიდუალური ყურადღება</h3>
+              <p class="en-line">1:1 Homework Feedback in Group Class</p>
+              <p class="desc" data-i18n="r2_p">ჯგუფურ გაკვეთილზეც თითოეული სტუდენტის დავალებას ინდივიდუალურად ამოწმებს და გისწორებთ.</p>
+            </div>
+          </article>
+          <article class="reason">
+            <span class="num" aria-hidden="true">03</span>
+            <div>
+              <h3 data-i18n="r3_t">4 უნარის სრული ბალანსი</h3>
+              <p class="en-line">Listening · Speaking · Reading · Writing</p>
+              <p class="desc" data-i18n="r3_p">მოსმენა, საუბარი, კითხვა და წერა თანაბრად — მყარი საფუძველი ნულიდან.</p>
+            </div>
+          </article>
+          <article class="reason">
+            <span class="num" aria-hidden="true">04</span>
+            <div>
+              <h3 data-i18n="r4_t">უფასო მასალა და მიზნები</h3>
+              <p class="en-line">Free PDF &amp; MP3 · Tailored for Study in Korea</p>
+              <p class="desc" data-i18n="r4_p">ყველა PDF და MP3 მასალა უფასოა. საჭირობისამებრ გეხმარებით კორეაში სწავლისა და TOPIK-ის მიზნებში.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="teacher-h">
+        <h2 id="teacher-h" data-i18n="teacher_title">თქვენი მასწავლებელი</h2>
+        <p class="section-lead" data-i18n="teacher_lead">გაკვეთილებს ატარებს მშობლიური ენის მატარებელი პედაგოგი.</p>
+        <div class="teacher">
+          <img class="teacher-photo" src="assets/teacher.jpg" data-i18n-alt="teacher_alt" alt="იუ გაილის ფოტო" width="591" height="591" />
+          <div>
+            <h3 data-i18n="teacher_name">იუ გაილი</h3>
+            <ul class="creds" style="margin-top: 14px;">
+              <li data-i18n="cred1">მაგისტრის ხარისხი კორეულ ენასა და ლიტერატურაში — კორეის უნივერსიტეტი</li>
+              <li data-i18n="cred2">კორეული ენის მასწავლებლის მეორე ხარისხის სერტიფიკატი</li>
+              <li data-i18n="cred3">10 წლიანი გამოცდილება კორეელი და უცხოელი მოსწავლეების კორეულ ენაში მომზადებაში</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="courses" aria-labelledby="courses-h">
+        <h2 id="courses-h" data-i18n="courses_title">კურსები</h2>
+        <p class="section-lead" data-i18n="courses_lead">აირჩიეთ კურსი თქვენი მიზნის მიხედვით — ზოგადი კორეული თუ გამოცდისთვის მომზადება.</p>
+        <div class="courses">
+          <article class="course">
+            <h3 data-i18n="c1_name">სეჯონგის კორეული</h3>
+            <p class="hangul">세종한국어 · Sejong Korean</p>
+            <dl>
+              <div>
+                <dt data-i18n="label_level">დონე</dt>
+                <dd data-i18n="c1_level">დამწყები — საშუალო დონე</dd>
+              </div>
+              <div>
+                <dt data-i18n="label_who">ვისთვის</dt>
+                <dd data-i18n="c1_who">მათთვის, ვისაც კორეული ენის სწავლა ანბანიდან უნდა დაიწყოს</dd>
+              </div>
+            </dl>
+            <p class="desc" data-i18n="c1_desc">ყოვლისმომცველი კურსი — ანბანიდან თავისუფალ საუბრამდე, ნაბიჯ-ნაბიჯ.</p>
+          </article>
+          <article class="course topik">
+            <h3 data-i18n="c2_name">TOPIK — კორეული ენის გამოცდა</h3>
+            <p class="hangul">TOPIK · 한국어능력시험</p>
+            <dl>
+              <div>
+                <dt data-i18n="label_level2">დონე</dt>
+                <dd data-i18n="c2_level">TOPIK 1 / 2</dd>
+              </div>
+              <div>
+                <dt data-i18n="label_who2">ვისთვის</dt>
+                <dd data-i18n="c2_who">მათთვის, ვინც კორეის უნივერსიტეტში ჩაბარებისთვის ემზადება</dd>
+              </div>
+            </dl>
+            <p class="desc" data-i18n="c2_desc">ინტენსიური კურსი TOPIK გამოცდისთვის მოსამზადებლად.</p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="comm-h">
+        <h2 id="comm-h" data-i18n="comm_title">ონლაინ სწავლა + თბილი შეხვედრები</h2>
+        <p class="section-sub">Warm Community · Joyful Korean</p>
+        <div class="community">
+          <img src="assets/community.jpg" data-i18n-alt="comm_alt" alt="სტუდენტები მასწავლებელთან ერთად კორეულ ვახშამზე თბილისში" width="922" height="628" />
+          <div>
+            <h3 data-i18n="comm_h">სემესტრში ერთხელ — კორეული ვახშამი სტუდენტებთან</h3>
+            <p class="comm-sub">Once a semester, we gather over Korean food in Tbilisi!</p>
+            <p data-i18n="comm_p">გაკვეთილები ონლაინ ტარდება, მაგრამ სემესტრში ერთხელ თბილისში ვიკრიბებით კორეულ საჭმელთან — ვივარჯიშებთ საუბარში და გავიცნობთ ერთმანეთს უკეთ.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="price-h">
+        <h2 id="price-h" data-i18n="price_title">სწავლის საფასური</h2>
+        <p class="section-lead" data-i18n="price_lead">აირჩიეთ ფორმატი და ადგილი თქვენი გრაფიკისა და მიზნის მიხედვით.</p>
+
+        <span class="price-note" data-i18n="price_note">1 გაკვეთილი — 60 წუთი · კვირაში 2 დღე · სულ 8 გაკვეთილი</span>
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="th_format">ფორმატი</th>
+              <th scope="col" data-i18n="th_online">ონლაინ (Zoom)</th>
+              <th scope="col" data-i18n="th_inperson">ადგილზე</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" data-i18n="row_group">ჯგუფური</th>
+              <td><span data-i18n="p_g_on">200 ₾</span><small data-i18n="per_course">8 გაკვეთილის კურსი</small></td>
+              <td><span data-i18n="p_g_in">250 ₾</span><small data-i18n="per_course2">8 გაკვეთილის კურსი</small></td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="row_ind">ინდივიდუალური</th>
+              <td><span data-i18n="p_i_on">260 ₾</span><small data-i18n="per_course3">8 გაკვეთილის კურსი</small></td>
+              <td><span data-i18n="p_i_in">300 ₾</span><small data-i18n="per_course4">8 გაკვეთილის კურსი</small></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="prepay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#d6542f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span data-i18n="prepay">სასწავლო გადასახადი იხდება წინასწარ, პირველი გაკვეთილის ჩატარებამდე.</span>
+        </p>
+        <p class="level-note" data-i18n="level_note">დონის დასადგენად ან TOPIK 1/2 კურსზე ჩასაწერად მოგვწერეთ Instagram-ის პირადში (DM) ან WhatsApp-ზე.</p>
+      </section>
+
+      <section aria-labelledby="steps-h">
+        <h2 id="steps-h" data-i18n="steps_title">როგორ ჩაეწეროთ?</h2>
+        <p class="section-sub">Simple 3-Step Registration</p>
+        <div class="steps">
+          <article class="step">
+            <span class="badge">STEP 1</span>
+            <div>
+              <h3 data-i18n="s1_t">გადადით ბმულზე / Visit Link</h3>
+              <p><a href="https://joyfulkorean.notion.site/4208e14fed0280ba9006e5b290cd8532" target="_blank" rel="noopener">joyfulkorean.notion.site</a> — <span data-i18n="s1_p">გაეცანით პროგრამას და შეავსეთ აპლიკაციის ფორმა.</span></p>
+            </div>
+          </article>
+          <article class="step">
+            <span class="badge">STEP 2</span>
+            <div>
+              <h3 data-i18n="s2_t">გრაფიკი და გადახდა / Confirm &amp; Pay</h3>
+              <p data-i18n="s2_p">შეარჩიეთ თქვენთვის სასურველი ფორმატი და დაადასტურეთ რეგისტრაცია.</p>
+            </div>
+          </article>
+          <article class="step">
+            <span class="badge">STEP 3</span>
+            <div>
+              <h3 data-i18n="s3_t">დაიწყეთ სწავლა!</h3>
+              <p data-i18n="s3_p">გაკვეთილები იწყება შეთანხმებული გრაფიკით — შეხვედრის ბმულს და მასალებს წინასწარ გამოგიგზავნით.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="cta-band">
+        <svg class="sprig tr" viewBox="0 0 48 48" fill="none" stroke="#c9d6a4" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 42 C14 28 26 14 42 6"/><path d="M16 32 q-8 -1 -10 -8 q8 0 10 8"/><path d="M24 22 q-8 -1 -10 -8 q8 0 10 8"/><path d="M33 14 q-7 -2 -8 -9 q7 1 8 9"/></svg>
+        <svg class="sprig bl" viewBox="0 0 48 48" fill="none" stroke="#c9d6a4" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 42 C14 28 26 14 42 6"/><path d="M16 32 q-8 -1 -10 -8 q8 0 10 8"/><path d="M24 22 q-8 -1 -10 -8 q8 0 10 8"/><path d="M33 14 q-7 -2 -8 -9 q7 1 8 9"/></svg>
+        <img class="logo-big" src="assets/logo.png" data-i18n-alt="logo_alt2" alt="Joyful Korean-ის ლოგო — ჰანბოკში გამოწყობილი კურდღელი" width="698" height="698" />
+        <h2 data-i18n="cta_title">დაიწყეთ კორეულის სწავლა დღესვე</h2>
+        <p data-i18n="cta_sub">შეავსეთ მოკლე განაცხადი — დაგიკავშირდებით და შევარჩევთ თქვენთვის შესაფერის ჯგუფსა და დროს.</p>
+        <a class="btn btn-primary" href="https://joyfulkorean.notion.site/4208e14fed0280ba9006e5b290cd8532" target="_blank" rel="noopener" data-i18n="apply2">განაცხადის შევსება</a>
+        <p class="contact-line">
+          <span data-i18n="contact_label">კითხვები გაქვთ? მოგვწერეთ:</span><br />
+          <a href="https://www.instagram.com/joyful.korean" target="_blank" rel="noopener">Instagram DM · @joyful.korean</a>
+          &nbsp;·&nbsp;
+          <a href="https://wa.me/995599034866" target="_blank" rel="noopener">WhatsApp · +995 599 03 48 66</a>
+        </p>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap footer-in">
+        <span class="footer-brand"><img src="assets/logo.png" alt="" width="698" height="698" />© 2026 Joyful Korean</span>
+      </div>
+    </footer>
+
+    <div class="sticky-cta">
+      <a class="btn btn-primary" href="https://joyfulkorean.notion.site/4208e14fed0280ba9006e5b290cd8532" target="_blank" rel="noopener" data-i18n="apply3">განაცხადის შევსება</a>
+    </div>
+
+    <script>
+      var I18N = {
+        ka: {
+          hero_title: 'ისიამოვნეთ კორეული ენის შესწავლით <span class="accent">კორეელ მასწავლებელთან</span> ერთად!',
+          hero_sub: "გიწვევთ სახალისო გაკვეთილებზე, სადაც კორეული ენა ცოცხლდება სიმღერებსა და ვიდეოებში.",
+          logo_alt: "Joyful Korean-ის ლოგო — ჰანბოკში გამოწყობილი კურდღელი",
+          logo_alt2: "Joyful Korean-ის ლოგო — ჰანბოკში გამოწყობილი კურდღელი",
+          fact_online: "ონლაინ გაკვეთილები Zoom-ით",
+          fact_format: "ჯგუფური და ინდივიდუალური ფორმატი",
+          fact_age: "10 წლიდან · დამწყებიდან TOPIK-მდე",
+          apply: "განაცხადის შევსება",
+          apply2: "განაცხადის შევსება",
+          apply3: "განაცხადის შევსება",
+          see_courses: "კურსების ნახვა",
+          why_title: "რატომ ჩვენი კურსი?",
+          why_lead: "პატარა ჯგუფები, ცოცხალი მასალა და პირადი მხარდაჭერა — აი, რა განასხვავებს ჩვენს კურსს.",
+          r1_t: "პროფესიონალი პედაგოგი",
+          r1_p: "კორეის უნივერსიტეტის მაგისტრი. კორეელ მოსწავლეებსაც ამზადებს უნივერსიტეტში ჩასაბარებლად.",
+          r2_t: "ინდივიდუალური ყურადღება",
+          r2_p: "ჯგუფურ გაკვეთილზეც თითოეული სტუდენტის დავალებას ინდივიდუალურად ამოწმებს და გისწორებთ.",
+          r3_t: "4 უნარის სრული ბალანსი",
+          r3_p: "მოსმენა, საუბარი, კითხვა და წერა თანაბრად — მყარი საფუძველი ნულიდან.",
+          r4_t: "უფასო მასალა და მიზნები",
+          r4_p: "ყველა PDF და MP3 მასალა უფასოა. საჭირობისამებრ გეხმარებით კორეაში სწავლისა და TOPIK-ის მიზნებში.",
+          teacher_title: "თქვენი მასწავლებელი",
+          teacher_lead: "გაკვეთილებს ატარებს მშობლიური ენის მატარებელი პედაგოგი.",
+          teacher_alt: "იუ გაილის ფოტო",
+          teacher_name: "იუ გაილი",
+          cred1: "მაგისტრის ხარისხი კორეულ ენასა და ლიტერატურაში — კორეის უნივერსიტეტი",
+          cred2: "კორეული ენის მასწავლებლის მეორე ხარისხის სერტიფიკატი",
+          cred3: "10 წლიანი გამოცდილება კორეელი და უცხოელი მოსწავლეების კორეულ ენაში მომზადებაში",
+          courses_title: "კურსები",
+          courses_lead: "აირჩიეთ კურსი თქვენი მიზნის მიხედვით — ზოგადი კორეული თუ გამოცდისთვის მომზადება.",
+          c1_name: "სეჯონგის კორეული",
+          c1_level: "დამწყები — საშუალო დონე",
+          c1_who: "მათთვის, ვისაც კორეული ენის სწავლა ანბანიდან უნდა დაიწყოს",
+          c1_desc: "ყოვლისმომცველი კურსი — ანბანიდან თავისუფალ საუბრამდე, ნაბიჯ-ნაბიჯ.",
+          c2_name: "TOPIK — კორეული ენის გამოცდა",
+          c2_level: "TOPIK 1 / 2",
+          c2_who: "მათთვის, ვინც კორეის უნივერსიტეტში ჩაბარებისთვის ემზადება",
+          c2_desc: "ინტენსიური კურსი TOPIK გამოცდისთვის მოსამზადებლად.",
+          label_level: "დონე",
+          label_level2: "დონე",
+          label_who: "ვისთვის",
+          label_who2: "ვისთვის",
+          comm_title: "ონლაინ სწავლა + თბილი შეხვედრები",
+          comm_alt: "სტუდენტები მასწავლებელთან ერთად კორეულ ვახშამზე თბილისში",
+          comm_h: "სემესტრში ერთხელ — კორეული ვახშამი სტუდენტებთან",
+          comm_p: "გაკვეთილები ონლაინ ტარდება, მაგრამ სემესტრში ერთხელ თბილისში ვიკრიბებით კორეულ საჭმელთან — ვივარჯიშებთ საუბარში და გავიცნობთ ერთმანეთს უკეთ.",
+          price_title: "სწავლის საფასური",
+          price_lead: "აირჩიეთ ფორმატი და ადგილი თქვენი გრაფიკისა და მიზნის მიხედვით.",
+          level_note: "დონის დასადგენად ან TOPIK 1/2 კურსზე ჩასაწერად მოგვწერეთ Instagram-ის პირადში (DM) ან WhatsApp-ზე.",
+          price_note: "1 გაკვეთილი — 60 წუთი · კვირაში 2 დღე · სულ 8 გაკვეთილი",
+          th_format: "ფორმატი",
+          th_online: "ონლაინ (Zoom)",
+          th_inperson: "ადგილზე",
+          row_group: "ჯგუფური",
+          row_ind: "ინდივიდუალური",
+          p_g_on: "200 ₾",
+          p_g_in: "250 ₾",
+          p_i_on: "260 ₾",
+          p_i_in: "300 ₾",
+          per_course: "8 გაკვეთილის კურსი",
+          per_course2: "8 გაკვეთილის კურსი",
+          per_course3: "8 გაკვეთილის კურსი",
+          per_course4: "8 გაკვეთილის კურსი",
+          prepay: "სასწავლო გადასახადი იხდება წინასწარ, პირველი გაკვეთილის ჩატარებამდე.",
+          steps_title: "როგორ ჩაეწეროთ?",
+          s1_t: "გადადით ბმულზე / Visit Link",
+          s1_p: "გაეცანით პროგრამას და შეავსეთ აპლიკაციის ფორმა.",
+          s2_t: "გრაფიკი და გადახდა / Confirm & Pay",
+          s2_p: "შეარჩიეთ თქვენთვის სასურველი ფორმატი და დაადასტურეთ რეგისტრაცია.",
+          s3_t: "დაიწყეთ სწავლა!",
+          s3_p: "გაკვეთილები იწყება შეთანხმებული გრაფიკით — შეხვედრის ბმულს და მასალებს წინასწარ გამოგიგზავნით.",
+          cta_title: "დაიწყეთ კორეულის სწავლა დღესვე",
+          cta_sub: "შეავსეთ მოკლე განაცხადი — დაგიკავშირდებით და შევარჩევთ თქვენთვის შესაფერის ჯგუფსა და დროს.",
+          contact_label: "კითხვები გაქვთ? მოგვწერეთ:"
+        },
+        en: {
+          hero_title: 'Enjoy learning Korean with a <span class="accent">native Korean teacher</span>!',
+          hero_sub: "Join fun lessons where Korean comes alive through songs and videos.",
+          logo_alt: "Joyful Korean logo — a bunny in a hanbok",
+          logo_alt2: "Joyful Korean logo — a bunny in a hanbok",
+          fact_online: "Online lessons on Zoom",
+          fact_format: "Group & 1:1 formats",
+          fact_age: "Ages 10+ · Beginner to TOPIK",
+          apply: "Apply now",
+          apply2: "Apply now",
+          apply3: "Apply now",
+          see_courses: "See the courses",
+          why_title: "Why our course?",
+          why_lead: "Small groups, lively materials and personal support — that's what sets our course apart.",
+          r1_t: "A professional teacher",
+          r1_p: "A Korea University master's graduate who also prepares Korean students for university admission.",
+          r2_t: "Individual attention",
+          r2_p: "Even in group lessons, every student's homework is checked individually, with personal feedback.",
+          r3_t: "All 4 skills in balance",
+          r3_p: "Listening, speaking, reading and writing in equal measure — a solid foundation from zero.",
+          r4_t: "Free materials, clear goals",
+          r4_p: "All PDF and MP3 materials are free, with support tailored to study in Korea and your TOPIK goals.",
+          teacher_title: "Meet your teacher",
+          teacher_lead: "Lessons are taught by a native Korean-speaking teacher.",
+          teacher_alt: "Photo of Gail Yu",
+          teacher_name: "Gail Yu",
+          cred1: "Master's degree in Korean Language and Literature — Korea University",
+          cred2: "Grade 2 Certificate for Korean Language Teachers",
+          cred3: "10 years of experience teaching Korean to Korean and international students",
+          courses_title: "Courses",
+          courses_lead: "Choose a course for your goal — general Korean or exam preparation.",
+          c1_name: "Sejong Korean",
+          c1_level: "Beginner — Intermediate",
+          c1_who: "For those who want to start learning Korean from the alphabet",
+          c1_desc: "A comprehensive course — from the alphabet to confident speaking, step by step.",
+          c2_name: "TOPIK — Korean Language Test",
+          c2_level: "TOPIK 1 / 2",
+          c2_who: "For those preparing for admission to a university in Korea",
+          c2_desc: "An intensive course to prepare for the TOPIK exam.",
+          label_level: "Level",
+          label_level2: "Level",
+          label_who: "Who it is for",
+          label_who2: "Who it is for",
+          comm_title: "Online learning + warm meetups",
+          comm_alt: "Students sharing a Korean dinner with their teacher in Tbilisi",
+          comm_h: "Once a semester — a Korean dinner with students",
+          comm_p: "Lessons are online, but once a semester we meet in Tbilisi over Korean food — to practice speaking and get to know each other better.",
+          price_title: "Tuition fees",
+          price_lead: "Pick the format and place that fit your schedule and goal.",
+          level_note: "For a level check or to join a TOPIK 1/2 course, message us on Instagram DM or WhatsApp.",
+          price_note: "1 lesson — 60 minutes · 2 days a week · 8 lessons in total",
+          th_format: "Format",
+          th_online: "Online (Zoom)",
+          th_inperson: "In person",
+          row_group: "Group",
+          row_ind: "Individual",
+          p_g_on: "200 GEL",
+          p_g_in: "250 GEL",
+          p_i_on: "260 GEL",
+          p_i_in: "300 GEL",
+          per_course: "course of 8 lessons",
+          per_course2: "course of 8 lessons",
+          per_course3: "course of 8 lessons",
+          per_course4: "course of 8 lessons",
+          prepay: "Tuition is paid in advance, before the first lesson.",
+          steps_title: "How to register?",
+          s1_t: "Visit the link",
+          s1_p: "Check the program and fill in the application form.",
+          s2_t: "Confirm & Pay",
+          s2_p: "Choose the format you prefer and confirm your registration.",
+          s3_t: "Start learning!",
+          s3_p: "Lessons start on the agreed schedule — we send you the meeting link and materials in advance.",
+          cta_title: "Start learning Korean today",
+          cta_sub: "Fill in the short application form — we will get back to you and find the right group and schedule for you.",
+          contact_label: "Questions? Message us:"
+        }
+      };
+
+      var currentLang = "ka";
+      function setLang(lang) {
+        var dict = I18N[lang];
+        if (!dict) return;
+        currentLang = lang;
+        document.documentElement.lang = lang === "ka" ? "ka" : "en";
+        document.title = lang === "ka" ? "Joyful Korean — კორეული ენის კურსები" : "Joyful Korean — Korean Language Courses";
+        var nodes = document.querySelectorAll("[data-i18n]");
+        for (var i = 0; i < nodes.length; i++) {
+          var key = nodes[i].getAttribute("data-i18n");
+          if (dict[key] !== undefined) nodes[i].innerHTML = dict[key];
+        }
+        var altNodes = document.querySelectorAll("[data-i18n-alt]");
+        for (var j = 0; j < altNodes.length; j++) {
+          var akey = altNodes[j].getAttribute("data-i18n-alt");
+          if (dict[akey] !== undefined) altNodes[j].setAttribute("alt", dict[akey]);
+        }
+        var phNodes = document.querySelectorAll("[data-i18n-ph]");
+        for (var k = 0; k < phNodes.length; k++) {
+          var pkey = phNodes[k].getAttribute("data-i18n-ph");
+          if (dict[pkey] !== undefined) phNodes[k].setAttribute("placeholder", dict[pkey]);
+        }
+        document.getElementById("btn-ka").setAttribute("aria-pressed", lang === "ka" ? "true" : "false");
+        document.getElementById("btn-en").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+      }
+
+      document.getElementById("btn-ka").addEventListener("click", function () { setLang("ka"); });
+      document.getElementById("btn-en").addEventListener("click", function () { setLang("en"); });
+
+    </script>
+  </body>
+</html>
