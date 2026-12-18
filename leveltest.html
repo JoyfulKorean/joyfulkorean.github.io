@@ -11,7 +11,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Georgian","Noto Sans KR",system-ui,sans-serif;line-height:1.55}
 .wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
 header{text-align:center;padding:26px 10px 8px}header img{width:84px;height:84px;object-fit:contain}
-h1{margin:8px 0 4px;font-size:30px;color:var(--deep)} .sub{color:var(--soft);margin:0}
+h1{margin:8px 0 4px;font-size:30px;color:var(--deep)} .sub{color:var(--soft);margin:0;line-height:1.45}.sub span{display:block;white-space:nowrap}.reclabel{margin:14px 0 0;line-height:1.45}.reclabel span{display:block;white-space:nowrap}.reclabel .small{color:var(--soft);font-size:15px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:18px;box-shadow:0 10px 30px rgba(46,64,31,.10)}
 label{font-weight:700;display:block;margin:14px 0 6px}
 input[type=text]{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:17px;background:#fff;color:var(--ink)}
@@ -43,7 +43,7 @@ button{font:inherit;cursor:pointer;border-radius:14px;border:0;padding:13px 20px
 <header>
 <img src="assets/logo.png" alt="Joyful Korean"/>
 <h1>한국어 레벨 테스트</h1>
-<p class="sub">კორეული ენის დონის ტესტი · Korean Level Test</p>
+<p class="sub"><span>კორეული ენის დონის ტესტი</span><span>Korean Level Test</span></p>
 </header>
 
 <section id="intro" class="card">
@@ -70,7 +70,7 @@ Listening 20 + Reading 25 questions. Your result appears on screen — take a sc
 <p class="qmeta">Joyful Korean · 한국어 레벨 테스트 결과</p>
 <h2 id="rname" style="margin:6px 0 0"></h2>
 <p class="note" id="rdate"></p>
-<p style="margin:14px 0 0">추천 단계 · რეკომენდებული დონე · Recommended level</p>
+<p class="reclabel"><span>추천 단계</span><span class="small">რეკომენდებული დონე · Recommended level</span></p>
 <div class="level" id="rlevel"></div>
 <p class="note">세종한국어 기준 / Sejong Korean</p>
 <div class="scores">
