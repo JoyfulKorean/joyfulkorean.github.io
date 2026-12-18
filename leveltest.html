@@ -79,6 +79,9 @@ Listening 20 + Reading 25 questions. Your result appears on screen — take a sc
 <div class="score"><b id="rtotal"></b><span>총점 Total</span></div>
 </div>
 <p>📸 이 화면을 캡처해서 선생님께 보내 주세요.<br><span class="note">გადაუღეთ ამ ეკრანს სქრინშოტი და გაუგზავნეთ მასწავლებელს. / Screenshot this screen and send it to your teacher.</span></p>
+<div class="nav noprint" style="justify-content:center">
+<a id="waSend" class="primary" style="display:block;padding:13px 20px;border-radius:14px;font-weight:700;text-decoration:none;text-align:center" target="_blank" rel="noopener">💬 결과 선생님께 보내기<br><span style="font-weight:400;font-size:14px">შედეგის გაგზავნა მასწავლებელთან / Send result to teacher</span></a>
+</div>
 <div class="nav noprint">
 <button class="ghost" id="again">다시 보기</button>
 <button class="ghost" onclick="window.print()">인쇄 / 저장</button>
@@ -198,6 +201,8 @@ function showResult(){
   $("rlisten").textContent=l+" / "+LISTENING.length;
   $("rread").textContent=r+" / "+READING.length;
   $("rtotal").textContent=t+" / "+total;
+  const msg="안녕하세요! 한국어 레벨 테스트 결과입니다.\n이름: "+studentName+"\n날짜: "+$("rdate").textContent+"\n듣기: "+l+" / "+LISTENING.length+"\n읽기: "+r+" / "+READING.length+"\n총점: "+t+" / "+total+"\n추천 단계: "+level+" (세종한국어 기준)";
+  $("waSend").href="https://wa.me/995599034866?text="+encodeURIComponent(msg);
   window.scrollTo(0,0);
 }
 $("again").onclick=()=>location.reload();
