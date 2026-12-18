@@ -192,7 +192,7 @@ function showResult(){
   LISTENING.forEach((q,i)=>{if(answers[i]===q[3])l++;});
   READING.forEach((q,i)=>{if(answers[LISTENING.length+i]===q[3])r++;});
   const t=l+r,pct=t/total*100;
-  const level=pct<15?"1A":pct<31?"1B":pct<48?"2A":pct<64?"2B":pct<81?"3A":"3B";
+  const level=pct<25?"1A":pct<50?"1B":pct<75?"2A":"2B";
   $("quiz").classList.add("hidden");$("result").classList.remove("hidden");
   $("rname").textContent=studentName;
   const d=new Date();
